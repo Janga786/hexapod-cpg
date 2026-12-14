@@ -16,9 +16,11 @@ This repository has two related parts. The first is the 18-DoF hexapod that
 our four-person Fort Lewis College team built and fielded for NASA Space
 Grant's Colorado Robotics Challenge (Oct 2025 – Apr 2026, advisor
 Dr. Charles Hakes). I led the team. The second is a Python central pattern
-generator (CPG) simulator I wrote afterwards, in which six Kuramoto-coupled
-phase oscillators produce wave, ripple and tripod gaits. **The CPG runs in
-simulation only. The fielded robot walked under the Arduino firmware.**
+generator (CPG) simulator I wrote, in which six Kuramoto-coupled
+phase oscillators produce wave, ripple and tripod gaits. **The
+coupled-oscillator gaits were tested in simulation and then run on the robot
+at the competition. The Arduino firmware in this repository walks a tripod
+gait and has no oscillator code.**
 
 Project page: [janga786.github.io/projects/hexapod-nasa-challenge](https://janga786.github.io/projects/hexapod-nasa-challenge/)
 
@@ -65,8 +67,10 @@ and 3.12 on Ubuntu and macOS.
 
 ## Limitations
 
-- The CPG has never driven the physical robot. It is a kinematic simulation
-  only: no dynamics, contact or terrain model.
+- The Python CPG model is a kinematic simulation only: no dynamics, contact
+  or terrain model. How the oscillator gaits were implemented on the Arduino
+  is not documented here, and the firmware in this repository has no
+  oscillator code.
 - In the CPG, the target phase offsets are designed. A smoothstep in ω blends
   a wave offset matrix into a tripod offset matrix, and "ripple" is the
   intermediate blend. The oscillator coupling makes the legs lock onto those
@@ -74,8 +78,8 @@ and 3.12 on Ubuntu and macOS.
   discovered by the network.
 - The firmware has no automated tests, and no field logs (heading error,
   bump events, distance walked) are kept in this repository.
-- Not done: driving the real robot from the CPG over serial, and feeding foot
-  contact back into the oscillators.
+- Not done: driving the real robot from this Python simulator over serial,
+  and feeding foot contact back into the oscillators.
 
 ---
 
