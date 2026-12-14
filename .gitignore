@@ -69,5 +69,4 @@ Desktop.ini
 build-*
 
 # ---- Project-specific ----------------------------------------------------
-.claude/
 *.log
