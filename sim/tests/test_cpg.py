@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-from hexapod_cpg import LEGS, CPGNetwork
+from hexapod_cpg import DEFAULT_Z, LEGS, CPGNetwork
 
 
 def test_initial_phases_in_range():
@@ -72,6 +72,19 @@ def test_low_omega_settles_into_wave():
     for _ in range(int(8.0 / 0.02)):
         cpg.step(0.02)
     assert cpg.phase_coherence() > 0.6
+
+
+def test_ripple_keeps_at_least_three_feet_down():
+    """At ω=3 the settled gait must always leave the body a tripod to stand on."""
+    cpg = CPGNetwork(omega=3.0, rng=np.random.default_rng(0))
+    cpg.set_walking(0.0)
+    for _ in range(int(8.0 / 0.02)):
+        cpg.step(0.02)
+    feet_down = []
+    for _ in range(int(4.0 / 0.02)):        # about two full cycles
+        feet = cpg.step(0.02)
+        feet_down.append(sum(foot.z == DEFAULT_Z for foot in feet.values()))
+    assert min(feet_down) >= 3
 
 
 def test_perturb_breaks_coherence_then_recovers():

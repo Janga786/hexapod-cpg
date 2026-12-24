@@ -150,7 +150,12 @@ class CPGNetwork:
     def _update_theta(self) -> None:
         """Blend wave and tripod targets according to the current omega."""
         alpha = smoothstep_alpha(self.omega)
-        self.theta = (1.0 - alpha) * self._theta_wave + alpha * self._theta_tripod
+        # The wave target for opposite legs is stored as -π and the tripod target
+        # as +π. They are the same angle, but a plain average of the two is 0,
+        # which puts opposite legs in step. Move along the shorter arc instead.
+        arc = self._theta_tripod - self._theta_wave
+        arc = (arc + math.pi) % (2 * math.pi) - math.pi
+        self.theta = self._theta_wave + alpha * arc
 
     # ------------------------------------------------------------------
     # Integration
