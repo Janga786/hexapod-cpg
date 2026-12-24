@@ -56,8 +56,8 @@ def main() -> int:
     backend = pick_backend()
     if backend == "Agg":
         print("ERROR: no interactive matplotlib backend available.")
-        print("       Try `pip install pyqt5` or use one of the headless")
-        print("       scripts under sim/scripts/render_*.py instead.")
+        print("       It needs a display and tkinter (Ubuntu: sudo apt install python3-tk).")
+        print("       The scripts sim/scripts/render_*.py work without either.")
         return 1
 
     print(f"  Backend: {backend}\n")
