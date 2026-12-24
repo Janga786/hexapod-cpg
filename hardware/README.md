@@ -64,8 +64,8 @@ Summary (124 printed parts in total):
 | 1 | SparkFun ICM-20948 | 9-DoF IMU (used for gyro + magnetometer) |
 | 2 | Foot-pad bump switch | normally-open, pulled up to 5 V |
 | 8 | Dual-colour LED + 1 kΩ resistors | battery-status bar graph |
-| 1 | LiPo battery (2S or 3S, ≥ 5 Ah) | main power |
-| 1 | SBEC (5 V, ≥ 6 A) | servo / Arduino power regulator |
+| 1 | LiPo battery | main power |
+| 1 | SBEC | regulator for the servos and the Arduino |
 | 1 | PS2 receiver + DualShock controller | (only used by `legacy_ps2.ino`) |
 
 See [`docs/wiring.md`](../docs/wiring.md) for the exhaustive

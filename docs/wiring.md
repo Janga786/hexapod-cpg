@@ -1,8 +1,9 @@
-# Wiring summary — Arduino Mega 2560
+# Wiring: Arduino Mega 2560
 
-The full pin map is also available as a single source-of-truth in
-[`firmware/hexapod_full/config.h`](../firmware/hexapod_full/config.h).
-This document reformats it for printable reference.
+Pin map for `hexapod_full`. The sketch reads the pins from
+[`config.h`](../firmware/hexapod_full/config.h), so that file wins if the
+two ever differ. The gamepad sketches use some of these pins differently, see
+[Known issues](../firmware/README.md#known-issues).
 
 ## Servos (18 channels, 3 per leg)
 
@@ -14,6 +15,8 @@ This document reformats it for printable reference.
 | 4   | back left   |   37 |    39 |    41 |
 | 5   | mid left    |   43 |    45 |    47 |
 | 6   | front left  |   49 |    51 |    53 |
+
+Legs are numbered clockwise from above, starting at the front right.
 
 All servos are powered through the SBEC, *not* from the Arduino's 5 V
 rail.  Servo signal pins go directly to the Mega; servo grounds and
@@ -33,7 +36,7 @@ the SBEC ground are common to the Arduino ground.
 
 | Function | Mega pin | Logic |
 | -------- | -------- | ----- |
-| Confirm  | A2       | rising → falling edge latches command |
+| Confirm  | A2       | falling edge (switch pressed) reads the command |
 | Bit 2 (MSB) | A3    | active low |
 | Bit 1    | A4       | active low |
 | Bit 0 (LSB) | A5    | active low |
@@ -43,20 +46,21 @@ assert.
 
 ## Bump sensors
 
-| Foot   | Mega pin | Reaction |
-| ------ | -------- | -------- |
-| Front-left  |  3 | back-up + rotate **right** |
-| Front-right |  5 | back-up + rotate **left**  |
+| Foot   | Mega pin |
+| ------ | -------: |
+| Front-left  |  3 |
+| Front-right |  5 |
 
 Normally-open switches; `INPUT_PULLUP` and pull to ground when pressed.
+A press during the walk makes the robot back up and turn. The direction of
+that turn is a [known issue](../firmware/README.md#known-issues).
 
 ## Battery monitor
 
 A resistor divider drops the LiPo bus voltage to the 0–5 V analog
 range.  Read on `A0` and averaged over a 50-sample sliding window in
-firmware.  Threshold at half scale flips the LED bar from green
-(strong) to red (low) so the operator can see battery state at a
-glance.
+firmware.  The LED bar is green from 4 lights up and red below that.  The
+scale runs from 10.2 to 12.3 V, which fits a 3-cell pack.
 
 ## LED bar (8 dual-colour LEDs)
 
@@ -71,16 +75,15 @@ glance.
 | 7    |     46 |        48 |
 | 8    |     50 |        52 |
 
-The LED bar is shared between the gait-display function (when an
-input button is held) and the battery monitor.
+In `hexapod_full` the bar shows only the battery. `legacy_ps2` also uses it
+to show the selected gait and mode.
 
 ## Power tree
 
 ```
-LiPo 7.4 V  ──┬──► SBEC ──► 5 V rail (servos, Arduino V_in)
+LiPo  ────────┬──► SBEC ──► servos, Arduino
               └──► resistor divider ──► A0 (battery monitor)
 ```
 
-The Arduino is powered through `V_in`, *not* via USB, while running
-on the LiPo.  Always disconnect the LiPo before plugging in USB for
-firmware uploads.
+On the robot the Arduino runs from the LiPo, *not* from USB.  Always
+disconnect the LiPo before plugging in USB for firmware uploads.
