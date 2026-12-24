@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-The mechanical CAD files distributed in this repository derive from a hexapod
-chassis design originally published by Mark W. (https://www.projectsofdan.com/),
-and the original Arduino sketches under firmware/legacy_ps2/ and firmware/ps2_test/
-also derive from that work, with substantial modifications and additions in
-firmware/hexapod_full/. The software portions of this work, including the
-hexapod_cpg Python package, are released under the MIT License above.

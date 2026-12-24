@@ -13,8 +13,9 @@ abstract: >-
   Mark W's original with IMU heading hold and bump avoidance, and the CPG
   simulator: six Kuramoto-coupled phase oscillators whose target phase
   offsets blend from a wave to a tripod pattern as the natural frequency
-  rises, driving an 18-DoF inverse-kinematics model, with a 34-test suite.
-  The CPG runs in simulation only.
+  rises, driving an 18-DoF inverse-kinematics model, with a test suite.
+  The CPG runs in simulation only. The MIT license covers the software;
+  Mark W's chassis parts keep their own license, see NOTICE.md.
 keywords:
   - robotics
   - hexapod

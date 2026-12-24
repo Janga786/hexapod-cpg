@@ -28,7 +28,7 @@ Project page: [janga786.github.io/projects/hexapod-nasa-challenge](https://janga
 | :--- | :--- |
 | **Me (Jangara Bliss)** | Led the four-person team. Designed the electrical system: Arduino Mega 2560, SparkFun ICM-20948 9-DoF IMU, foot bump switches, LiPo + SBEC power ([`docs/wiring.md`](docs/wiring.md)). Extended the firmware in [`firmware/hexapod_full/`](firmware/hexapod_full/) with gyro-magnetometer heading hold, gyro-bias calibration at startup, and bump avoidance. Later, on my own, wrote the Kuramoto CPG simulator in [`sim/`](sim/), its figures and animations, and its 34-test suite. |
 | **The team (four students, including me)** | Built, assembled and operated the physical robot in the field. Teammates' challenge-era code lives in the team's own repositories under another GitHub account. |
-| **Mark W (open-source original)** | The 3-D-printed chassis skeleton and the original PS2-controller firmware ([projectsofdan.com](https://www.projectsofdan.com/?cat=4)). [`firmware/legacy_ps2/`](firmware/legacy_ps2/) and [`firmware/ps2_test/`](firmware/ps2_test/) are his sketches. [`firmware/hexapod_full/`](firmware/hexapod_full/) is his firmware modified and extended for this robot (see its header). |
+| **Mark W (open-source original)** | The 3-D-printed chassis skeleton and the original PS2-controller firmware ([Hexapod Robot on Instructables](https://www.instructables.com/Hexapod-Robot/)). [`firmware/legacy_ps2/`](firmware/legacy_ps2/) and [`firmware/ps2_test/`](firmware/ps2_test/) are his sketches. [`firmware/hexapod_full/`](firmware/hexapod_full/) is his firmware modified and extended for this robot (see its header). |
 | **Other references and libraries** | The leg geometry and IK in the original firmware follow the external references credited in its source header. The IMU and PS2 drivers are the SparkFun ICM-20948 library and Bill Porter's PS2X library. |
 
 ## The challenge and outcome
@@ -476,7 +476,7 @@ The test suite covers:
 2. A. Ijspeert. "Central pattern generators for locomotion control in animals and robots: a review." *Neural Networks* 21(4), 2008.
 3. J. Schmitz et al. "Behaviour-based modelling of hexapod locomotion: linking biology and technical application." *Arthropod Structure & Development* 33, 2004.
 4. R. D. Quinn & R. E. Ritzmann. "Construction of a hexapod robot with cockroach kinematics benefits both robotics and biology." *Connection Science* 10(3-4), 1998.
-5. Mark W., *Hexapod skeleton design*, [projectsofdan.com](https://www.projectsofdan.com/?cat=4) (mechanical design + PS2 firmware origin).
+5. Mark W., *Hexapod skeleton design*, [Instructables](https://www.instructables.com/Hexapod-Robot/) (mechanical design + PS2 firmware origin).
 6. SparkFun Electronics. *ICM-20948 Arduino Library*.
 7. Bill Porter. *PS2X Arduino Library*. <http://www.billporter.info/>
 
@@ -505,8 +505,8 @@ If you reference this code, please cite via the
 The software in this repository, including the `hexapod_cpg` package, is
 released under the [MIT License](LICENSE). The chassis CAD and the sketches
 in `firmware/legacy_ps2/` and `firmware/ps2_test/` derive from Mark W's
-open-source hexapod ([projectsofdan.com](https://www.projectsofdan.com/));
-see the note at the end of [`LICENSE`](LICENSE).
+open-source hexapod ([Instructables](https://www.instructables.com/Hexapod-Robot/))
+and keep their own licenses; see [`NOTICE.md`](NOTICE.md).
 
 <div align="center">
 <sub>Field photographs courtesy of Fort Lewis College, used with permission.</sub>
