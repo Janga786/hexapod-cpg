@@ -70,3 +70,13 @@ Summary (124 printed parts in total):
 
 See [`docs/wiring.md`](../docs/wiring.md) for the exhaustive
 pin-by-pin connection list.
+
+## Photos
+
+![The robot among rocks on rough sand, with one leg lifted over a stone](../figures/hexapod_walking_obstacles.jpg)
+
+![Rear three-quarter view of the robot standing on rippled sand](../figures/hexapod_in_field.jpg)
+
+![Side view of the robot on a stand on a table, showing wiring, controller and servos](../figures/hexapod_workbench.jpg)
+
+Courtesy of Fort Lewis College, used with permission.
