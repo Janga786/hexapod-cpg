@@ -3,7 +3,7 @@ Central Pattern Generator — six coupled Kuramoto oscillators
 ============================================================
 
 Each leg is a phase oscillator :math:`\\varphi_i \\in [0, 2\\pi)` and
-the six oscillators are coupled by a directed graph that encodes
+the six oscillators are coupled by a symmetric graph with
 **ipsilateral** (same-side adjacent: LF-LM, LM-LB, RF-RM, RM-RB),
 **contralateral** (across-body: LF-RF, LM-RM, LB-RB) and **diagonal**
 (cross-body offset: LF-RM, RF-LM, LB-RM, RB-LM) edges.
@@ -18,8 +18,8 @@ Dynamics
                   + \\eta_i,
 
 with :math:`\\eta_i \\sim \\mathcal{N}(0, \\sigma)` injecting a small
-amount of noise so emergence remains visible from random initial
-conditions.
+amount of noise.  The target offsets are designed; the coupling pulls
+the legs onto them from random starting phases.
 
 The phase-offset matrix :math:`\\theta_{ij}(\\omega)` smoothly
 interpolates between two reference patterns:
@@ -32,15 +32,16 @@ interpolates between two reference patterns:
 The interpolation parameter is :math:`\\alpha(\\omega) =
 \\mathrm{smoothstep}((\\omega-1)/4)`, giving a wave gait at low
 :math:`\\omega` and a tripod gait at high :math:`\\omega`, with a
-ripple-like pattern in between.
+ripple pattern in between.  Offsets move along the shorter arc, because
+-180° and +180° are the same angle.
 
 Integration
 -----------
 
 A second-order **explicit midpoint (Runge-Kutta-2) scheme** is used.
-At a target time-step of 30 ms (33 Hz visual frame rate) it is stable
-for the coupling strengths used here (`K_base = 3.5`) and substantially
-more accurate than forward Euler at the same cost.
+It evaluates the right-hand side twice per step, once more than forward
+Euler, and the error per step is smaller.  It is stable at the 30 ms
+frame interval for the coupling strength used here (`K_base = 3.5`).
 
 The :meth:`CPGNetwork.step` method is therefore both *the integrator
 and the rendering input*: it advances the state by ``dt`` and returns

@@ -4,11 +4,11 @@ hexapod_cpg
 
 A central pattern generator (CPG) for hexapod locomotion built on a
 network of six Kuramoto-style coupled phase oscillators, paired with a
-geometry-faithful 3-DoF leg kinematic model and a real-time matplotlib
-visualisation that exposes the dynamics of the CPG itself (phase
-wheel, gait diagram, order parameter) — not just the resulting motion.
+3-DoF leg kinematic model and a matplotlib visualisation that shows
+the phases themselves (phase wheel, gait diagram, coherence) as well as
+the motion.  It runs in simulation only and has never driven the robot.
 
-The package implements, from first principles:
+The package contains:
 
 - An 18-DoF analytical inverse-kinematics solver for a hexagonal hexapod
   body with 6 × {coxa, femur, tibia} legs, including reach checks and
@@ -17,13 +17,13 @@ The package implements, from first principles:
   smoothly interpolates between the **wave**, **ripple** and **tripod**
   gait patterns as a function of the natural frequency :math:`\\omega`.
 - A foot trajectory generator that synthesises Cartesian foot poses
-  from CPG phases (cosine-blended stance, smoothstep swing, sinusoidal
+  from CPG phases (linear stance, smoothstep swing, sinusoidal
   step lift) with online translation- and rotation-velocity inputs.
-- Singularity-aware diagnostics: a custom *gait coherence* metric that
+- A *gait coherence* metric that
   measures how closely actual phase differences match the target
   offsets across all coupled pairs, and that does not collapse on
   antiphase tripod gaits the way the global Kuramoto :math:`r` does.
-- A polished interactive 3-D visualiser with a phase-wheel, a rolling
+- An interactive 3-D visualiser with a phase-wheel, a rolling
   gait-diagram and a live status panel — all driven from one
   ``FuncAnimation`` loop.
 
@@ -107,5 +107,5 @@ __all__ = [
 ]
 
 __version__ = "1.0.0"
-__author__ = "Bliss Janga"
+__author__ = "Jangara Bliss"
 __license__ = "MIT"

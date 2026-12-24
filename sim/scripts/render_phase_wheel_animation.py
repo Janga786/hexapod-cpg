@@ -2,7 +2,7 @@
 Render the phase-wheel converging from random initial phases to a
 locked tripod gait, as an animated GIF.
 
-Demonstrates the *emergence* aspect of the CPG: at t=0 the six dots
+Shows the oscillators locking: at t=0 the six dots
 are scattered around the unit circle; by t≈3 s they have collapsed
 into two anti-phase clusters (the tripod attractor).
 
