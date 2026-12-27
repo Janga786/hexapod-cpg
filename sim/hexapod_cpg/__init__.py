@@ -6,7 +6,7 @@ A central pattern generator (CPG) for hexapod locomotion built on a
 network of six Kuramoto-style coupled phase oscillators, paired with a
 3-DoF leg kinematic model and a matplotlib visualisation that shows
 the phases themselves (phase wheel, gait diagram, coherence) as well as
-the motion.  It runs in simulation only and has never driven the robot.
+the motion.  It is a simulation only, not the code that ran on the robot.
 
 The package contains:
 
