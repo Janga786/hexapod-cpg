@@ -38,6 +38,13 @@ A new command replaces whatever is running. During the walk the robot steers tow
 
 [Commands](firmware/hexapod_full/hexapod_full.ino#L355) arrive on three pins and are read only when a confirm switch is pressed, so the pins can change in any order before that. If the IMU does not answer at startup, the firmware says so on the serial port and walks without heading hold. The IMU needs pin 21, the Mega's I2C clock, so the servo that was on that pin moved to pin 8.
 
+<p align="center">
+<img src="figures/hexapod_walking_obstacles.jpg" width="48%" alt="The robot among rocks on rough sand, with one leg lifted over a stone">
+<img src="animations/dance_routine.gif" width="48%" alt="The robot on a wood floor, swaying its body and lifting its legs">
+</p>
+
+*On rough ground with rocks, and running a dance routine indoors.*
+
 [firmware/README.md](firmware/README.md) has the command table, the heading filter and the known issues.
 
 ## Heading drift in the field
