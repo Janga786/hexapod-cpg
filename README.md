@@ -16,7 +16,7 @@ One loop on an Arduino Mega drives 18 servos, holds a compass heading, and backs
 
 My teammates' code for the challenge is in the team's own repositories. The robot also has a [page on my website](https://janga786.github.io/projects/hexapod-nasa-challenge/).
 
-I also built a Python simulator of six coupled oscillators, one per leg, that produces wave, ripple and tripod gaits. It runs in simulation only and has never driven the robot. The robot walks under the Arduino firmware above.
+I also built a Python simulator of six coupled oscillators, one per leg, that produces wave, ripple and tripod gaits. It is a simulation, and its code is not what ran on the robot. The robot firmware in this repository is the Arduino sketch above, which walks a tripod gait and has no oscillator code.
 
 ## How the firmware works
 

@@ -1,6 +1,6 @@
 # Gait simulator
 
-A kinematic simulator in Python. Six coupled oscillators, one per leg, set the timing. A foot path and inverse kinematics turn the timing into joint angles. There are no dynamics, contacts or terrain, and it has never driven the robot. Foot contact does not feed back into the oscillators.
+A kinematic simulator in Python. Six coupled oscillators, one per leg, set the timing. A foot path and inverse kinematics turn the timing into joint angles. There are no dynamics, contacts or terrain, and this code is not what ran on the robot. Foot contact does not feed back into the oscillators.
 
 ## Use it from Python
 
