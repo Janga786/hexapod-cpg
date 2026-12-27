@@ -24,9 +24,9 @@ print(f"left front foot, mm: {feet['LF']}")
 
 Each leg has a phase $\varphi_i$ between 0 and $2\pi$. The phases run forward at the same rate $\omega$ and pull on each other:
 
-$$
+```math
 \dot{\varphi_i} = \omega + \sum_{j} K_{ij}\,\sin(\varphi_j - \varphi_i - \theta_{ij}(\omega)) + \eta_i
-$$
+```
 
 $K$ is symmetric and links neighbors on the same side, opposite legs and diagonal legs. $\theta_{ij}$ is the phase offset that legs $i$ and $j$ should have. $\eta_i$ is a small random term.
 
@@ -51,9 +51,9 @@ The equations are stepped with the explicit midpoint method, which evaluates the
 
 For a fraction $\beta$ of the cycle the foot is on the ground and moves backward at a constant rate. For the rest it swings forward along a smoothstep and lifts along a sine:
 
-$$
+```math
 \beta(\omega) = \mathrm{clamp}(0.70 - 0.08(\omega - 1)/4,\ 0.50,\ 0.72)
-$$
+```
 
 The stride has a straight part and a turning part, so one network covers walking and turning.
 
@@ -61,21 +61,21 @@ The stride has a straight part and a turning part, so one network covers walking
 
 For a foot at $(x, y, z)$ and a leg mounted at $(m_x, m_y)$ with angle $\theta_m$, where $\Delta x = x - m_x$ and $\Delta y = y - m_y$:
 
-$$
+```math
 \mathrm{coxa} = \mathrm{atan2}(\Delta y, \Delta x) - \theta_m
-$$
+```
 
-$$
+```math
 \rho = \sqrt{\Delta x^2 + \Delta y^2} - \ell_c, \qquad D = \sqrt{\rho^2 + z^2}
-$$
+```
 
-$$
+```math
 \mathrm{femur} = \arccos\left(\frac{D^2 + \ell_f^2 - \ell_t^2}{2 D \ell_f}\right) + \mathrm{atan2}(z, \rho)
-$$
+```
 
-$$
+```math
 \mathrm{tibia} = \arccos\left(\frac{\ell_f^2 + \ell_t^2 - D^2}{2 \ell_f \ell_t}\right) - 90^\circ - \beta_{\mathrm{off}}
-$$
+```
 
 A target out of reach or outside the servo range is marked invalid. The link lengths are 28, 84 and 127 mm. The firmware uses 51, 65 and 121 mm.
 
