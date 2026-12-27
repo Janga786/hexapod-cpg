@@ -27,10 +27,10 @@ BANNER = r"""
   Coupling equation:
     dphi_i/dt = omega + sum_j K_ij * sin(phi_j - phi_i - theta_ij)
 
-  Gait emerges automatically from omega (drive frequency):
-    omega ~ 1.0  -->  Wave gait     (5 legs down, one lifts)
-    omega ~ 3.0  -->  Ripple gait   (4 legs down)
-    omega ~ 5.0  -->  Tripod gait   (3 legs down, classic fast gait)
+  Omega (drive frequency) selects the target offsets theta:
+    omega ~ 1.0  -->  Wave gait     (4 or 5 feet down)
+    omega ~ 3.0  -->  Ripple gait   (3 or 4 feet down)
+    omega ~ 5.0  -->  Tripod gait   (3 feet down, 6 at each change)
 
   Watch the PHASE WHEEL: each dot is one leg's phase on a circle.
   Watch the GAIT DIAGRAM: stance/swing history rolls left to right.
@@ -56,8 +56,8 @@ def main() -> int:
     backend = pick_backend()
     if backend == "Agg":
         print("ERROR: no interactive matplotlib backend available.")
-        print("       Try `pip install pyqt5` or use one of the headless")
-        print("       scripts under sim/scripts/render_*.py instead.")
+        print("       It needs a display and tkinter (Ubuntu: sudo apt install python3-tk).")
+        print("       The scripts sim/scripts/render_*.py work without either.")
         return 1
 
     print(f"  Backend: {backend}\n")

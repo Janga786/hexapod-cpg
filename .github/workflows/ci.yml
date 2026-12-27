@@ -56,6 +56,45 @@ jobs:
       - run: python -m pip install ruff
       - run: ruff check sim
 
+  firmware:
+    name: Compile the Arduino sketches
+    runs-on: ubuntu-latest
+    env:
+      ARDUINO_CLI_VERSION: "1.6.1"
+      ARDUINO_CLI_SHA256: dfc19ec8da960ac5ab8b527a8964ce1ba9252b29bf025971c496efc3294f24c4
+      PS2X_COMMIT: b4a7f3c6691301c3bbf5f0c2f82662d23fec8aa2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arduino-cli
+        run: |
+          curl -fsSL -o /tmp/arduino-cli.tar.gz "https://downloads.arduino.cc/arduino-cli/arduino-cli_${ARDUINO_CLI_VERSION}_Linux_64bit.tar.gz"
+          echo "$ARDUINO_CLI_SHA256  /tmp/arduino-cli.tar.gz" | sha256sum --check
+          mkdir -p "$HOME/bin"
+          tar -xzf /tmp/arduino-cli.tar.gz -C "$HOME/bin" arduino-cli
+
+      - name: Install the board core and the libraries
+        run: |
+          "$HOME/bin/arduino-cli" core update-index
+          "$HOME/bin/arduino-cli" core install arduino:avr@1.8.8
+          "$HOME/bin/arduino-cli" lib install Servo@1.3.0 "SparkFun 9DoF IMU Breakout - ICM 20948 - Arduino Library@1.3.2"
+
+      # The gamepad library is not in the Arduino index, and the library sits in
+      # a subfolder of its repository, so it is copied into place.
+      - name: Install the PS2X gamepad library
+        run: |
+          git clone --quiet https://github.com/madsci1016/Arduino-PS2X.git /tmp/ps2x
+          git -C /tmp/ps2x checkout --quiet "$PS2X_COMMIT"
+          mkdir -p "$HOME/Arduino/libraries"
+          cp -r /tmp/ps2x/PS2X_lib "$HOME/Arduino/libraries/"
+
+      - name: Compile for the Arduino Mega 2560
+        run: |
+          for sketch in hexapod_full legacy_ps2 ps2_test; do
+            echo "== $sketch"
+            "$HOME/bin/arduino-cli" compile --fqbn arduino:avr:mega "firmware/$sketch"
+          done
+
   smoke-render:
     name: Smoke-test rendering scripts
     runs-on: ubuntu-latest

@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name        = "hexapod-cpg"
 version     = "1.0.0"
-description = "Custom 18-DoF hexapod robot — Kuramoto-CPG locomotion controller, real-time gait visualiser, IMU heading-hold firmware, and full mechanical CAD."
+description = "Gait simulator for a six-legged robot: six coupled oscillators, leg kinematics and plots. Simulation only."
 readme      = "README.md"
 requires-python = ">=3.10"
 license     = { text = "MIT" }
 authors     = [
-    { name = "Bliss Janga" },
+    { name = "Jangara Bliss" },
 ]
 keywords    = [
     "robotics",
@@ -26,7 +26,7 @@ keywords    = [
     "bioinspired-robotics",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Education",
     "License :: OSI Approved :: MIT License",

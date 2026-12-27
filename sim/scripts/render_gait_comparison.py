@@ -86,7 +86,7 @@ def main() -> None:
 
     axes[-1].set_xlabel("Time (s)", color="#8888aa", fontsize=9)
     fig.suptitle(
-        "Gait diagrams — emergent from CPG natural-frequency drive only",
+        "Simulated gait diagrams (colored = foot in the air)",
         color="#ccccee", fontsize=12, fontweight="bold", y=0.98,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.96])

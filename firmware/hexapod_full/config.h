@@ -76,7 +76,7 @@ constexpr float DT_SECONDS    = 0.020f;       // ditto, expressed in seconds
 //  Servo pin map (Arduino Mega 2560)
 //
 //  Each leg uses three contiguous pins for {coxa, femur, tibia}; legs are
-//  numbered 1..6 starting from front-right and going counter-clockwise (i.e.
+//  numbered 1..6 starting from front-right and going clockwise from above (i.e.
 //  matching the leg-mount ordering used in the IK code).
 // -----------------------------------------------------------------------------
 
